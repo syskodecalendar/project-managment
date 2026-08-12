@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+body {
+  background-color: #09090b;
+  color: #f4f4f5;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* --------------------------------------------------------------------------
+   Form readability guard
+   The project uses many white form surfaces. Keep every editable control and
+   label high-contrast even when the browser/OS prefers dark mode.
+   -------------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+  border-color: #cbd5e1 !important;
+  caret-color: #111827 !important;
+}
+input:not([type="checkbox"]):not([type="radio"])::placeholder,
+textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+form label,
+.form-label,
+.bg-white label {
+  color: #111827 !important;
+}
+select option {
+  background: #ffffff;
+  color: #111827;
+}
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: #f1f5f9 !important;
+  color: #475569 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive application shell
+   -------------------------------------------------------------------------- */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea,
+select {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* White forms must remain readable across light/dark OS settings. */
+.bg-white input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.bg-white textarea,
+.bg-white select,
+form.bg-white input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+form.bg-white textarea,
+form.bg-white select {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+.bg-white label,
+.bg-white .form-label,
+form.bg-white label,
+form.bg-white .form-label {
+  color: #111827 !important;
+}
+
+@media (max-width: 767px) {
+  /* Prevent iOS zoom while keeping controls comfortably tappable. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+    line-height: 1.35;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  /* Tables remain contained inside their own scroll region instead of
+     widening the full application page. */
+  .overflow-x-auto {
+    max-width: 100%;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    white-space: nowrap;
+  }
+
+  td,
+  th {
+    white-space: nowrap;
+  }
+
+  td p,
+  td div,
+  td span {
+    white-space: normal;
+  }
+}
